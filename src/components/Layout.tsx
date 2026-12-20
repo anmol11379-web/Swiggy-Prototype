@@ -120,33 +120,34 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="min-h-screen flex flex-col bg-[#FFF9F4] text-[#202124]">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-orange-100 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
           {/* Brand */}
           <Link
             to={currentRole === 'student' ? '/student' : currentRole === 'restaurant' ? '/restaurant' : '/admin'}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-center gap-2 group shrink-0 min-w-0"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FC8019] text-white shadow-sm transition-transform group-hover:scale-105 shrink-0">
+            <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#FC8019] text-white shadow-sm transition-transform group-hover:scale-105 shrink-0">
               {/* Swiggy-inspired location pin mark */}
               <svg
                 viewBox="0 0 32 32"
-                className="h-6 w-6 fill-current"
+                className="h-5 w-5 sm:h-6 sm:w-6 fill-current"
                 aria-hidden="true"
               >
                 <path d="M16 3C10.48 3 6 7.48 6 13c0 7.15 8.56 15.16 9.53 16.05a.7.7 0 0 0 .94 0C17.44 28.16 26 20.15 26 13c0-5.52-4.48-10-10-10zm2.45 14.35c-1.26.74-2.96.65-4.38-.05a.75.75 0 0 1 .67-1.34c.96.48 2.09.56 2.95.05.54-.32.8-.84.66-1.34-.15-.53-.7-.85-1.92-1.16-1.49-.38-2.9-.98-3.32-2.46-.36-1.27.18-2.67 1.38-3.44 1.3-.83 3.04-.74 4.3-.08a.75.75 0 1 1-.7 1.33c-.86-.45-1.96-.5-2.79.02-.59.38-.85 1.02-.7 1.56.17.6.82.93 2.07 1.25 1.48.38 2.8.98 3.21 2.41.36 1.25-.21 2.55-1.43 3.25z" />
               </svg>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#202124] whitespace-nowrap">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight text-[#202124] whitespace-nowrap">
                   Swiggy <span className="text-[#FC8019]">LectureGap</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-red-700 border border-red-200 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-red-700 border border-red-200 whitespace-nowrap">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-600" />
                   </span>
-                  Demo Mode
+                  <span className="hidden xs:inline sm:inline">Demo Mode</span>
+                  <span className="sm:hidden">Demo</span>
                 </span>
               </div>
               <p className="text-[11px] font-medium text-[#777777] hidden sm:block whitespace-nowrap">
@@ -186,12 +187,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </nav>
 
           {/* Role Switcher & Reset */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center rounded-xl bg-[#FFF9F4] p-1 border border-orange-100">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="flex items-center rounded-xl bg-[#FFF9F4] p-0.5 sm:p-1 border border-orange-100">
               <button
                 type="button"
                 onClick={() => handleRoleSwitch('student')}
-                className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                title="Student View"
+                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'student'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -203,7 +205,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => handleRoleSwitch('restaurant')}
-                className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                title="Partner View"
+                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'restaurant'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -215,7 +218,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => handleRoleSwitch('admin')}
-                className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                title="Admin View"
+                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'admin'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -229,12 +233,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {currentRole === 'student' && (
               <Link
                 to="/student/checkout"
-                className="relative flex items-center gap-1.5 rounded-xl border border-orange-200 bg-white px-3 py-2 text-xs font-bold text-[#202124] hover:border-[#FC8019] transition-colors"
+                className="relative flex items-center gap-1.5 rounded-xl border border-orange-200 bg-white p-2 sm:px-3 sm:py-2 text-xs font-bold text-[#202124] hover:border-[#FC8019] transition-colors"
               >
                 <ShoppingBag className="h-4 w-4 text-[#FC8019]" />
                 <span className="hidden sm:inline">Cart</span>
                 {cartCount > 0 && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FC8019] px-1.5 text-[11px] font-bold text-white">
+                  <span className="flex h-4 min-w-4 sm:h-5 sm:min-w-5 items-center justify-center rounded-full bg-[#FC8019] px-1 sm:px-1.5 text-[10px] sm:text-[11px] font-bold text-white">
                     {cartCount}
                   </span>
                 )}
@@ -246,7 +250,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               onClick={() => setDarkMode((prev) => !prev)}
               title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-xs font-medium text-[#555555] hover:border-orange-300 hover:text-[#FC8019] transition-colors cursor-pointer"
+              className="flex items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2 text-xs font-medium text-[#555555] hover:border-orange-300 hover:text-[#FC8019] transition-colors cursor-pointer"
             >
               {darkMode ? <Sun className="h-4 w-4 text-[#FC8019]" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -255,56 +259,28 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               type="button"
               onClick={resetDemoData}
               title="Reset Data"
-              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-medium text-[#777777] hover:border-orange-300 hover:text-[#FC8019] transition-colors cursor-pointer"
+              className="hidden sm:flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-medium text-[#777777] hover:border-orange-300 hover:text-[#FC8019] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
           </div>
         </div>
-
-        {/* Mobile Bottom-ish Sub-nav */}
-        {currentRole === 'student' && (
-          <div className="flex md:hidden items-center justify-around border-t border-orange-50 bg-white px-2 py-1.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active =
-                item.to === '/student'
-                  ? location.pathname === '/student' || location.pathname === '/'
-                  : location.pathname.startsWith(item.to);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`relative flex flex-col items-center gap-0.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
-                    active ? 'text-[#FC8019]' : 'text-[#777777]'
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                  {item.badge && (
-                    <span className="absolute -top-0.5 right-1 h-2 w-2 rounded-full bg-[#198754]" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        )}
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 pb-24 sm:px-6 sm:py-6 md:pb-6">
         <div key={location.pathname} className="animate-page-in">
           {children}
         </div>
       </main>
       <StudentOnboardingModal />
 
-      {/* Sticky Student Cart Bar on mobile/desktop when items exist */}
+      {/* Sticky Student Cart Bar above Mobile Bottom Nav */}
       {currentRole === 'student' && cartCount > 0 && !location.pathname.includes('/checkout') && (
-        <div className="sticky bottom-4 z-30 mx-auto w-full max-w-xl px-4">
+        <div className="sticky bottom-16 md:bottom-4 z-30 mx-auto w-full max-w-xl px-3 sm:px-4">
           <Link
             to="/student/checkout"
-            className="flex items-center justify-between rounded-2xl bg-[#202124] px-5 py-3.5 text-white shadow-xl hover:bg-black transition-all"
+            className="flex items-center justify-between rounded-2xl bg-[#202124] px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-xl hover:bg-black transition-all"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FC8019] text-white">
@@ -314,14 +290,44 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <p className="text-sm font-bold">
                   {cartCount} {cartCount === 1 ? 'item' : 'items'} • ₹{cartTotal}
                 </p>
-                <p className="text-xs text-slate-300">Select your lecture break & checkout</p>
+                <p className="text-[11px] sm:text-xs text-slate-300">Select your lecture break &amp; checkout</p>
               </div>
             </div>
-            <span className="rounded-xl bg-[#FC8019] px-3.5 py-2 text-xs font-bold text-white">
+            <span className="rounded-xl bg-[#FC8019] px-3 py-2 text-xs font-bold text-white">
               Checkout →
             </span>
           </Link>
         </div>
+      )}
+
+      {/* Mobile Fixed Bottom Navigation Bar */}
+      {currentRole === 'student' && (
+        <nav className="fixed bottom-0 inset-x-0 z-40 flex md:hidden items-center justify-around border-t border-orange-100 bg-white/95 backdrop-blur-md px-1 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active =
+              item.to === '/student'
+                ? location.pathname === '/student' || location.pathname === '/'
+                : location.pathname.startsWith(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`relative flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition-colors ${
+                  active ? 'text-[#FC8019]' : 'text-[#777777]'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                <span className="truncate max-w-[64px]">
+                  {item.label === 'Break Together' ? 'Squad' : item.label}
+                </span>
+                {item.badge && (
+                  <span className="absolute top-0.5 right-2 h-2 w-2 rounded-full bg-[#198754]" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
       )}
 
       {/* Footer */}

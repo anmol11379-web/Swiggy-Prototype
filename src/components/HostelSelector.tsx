@@ -27,7 +27,7 @@ export const HostelSelector: React.FC<HostelSelectorProps> = ({
             Boys&apos; Hostels
           </h3>
         </div>
-        <div className={`grid gap-2.5 ${compact ? 'grid-cols-4' : 'grid-cols-2 sm:grid-cols-4'}`}>
+        <div className={`grid gap-2 ${compact ? 'grid-cols-4' : 'grid-cols-4 sm:grid-cols-4'}`}>
           {boysHostels.map((h) => {
             const active = selectedHostel === h.id;
             return (

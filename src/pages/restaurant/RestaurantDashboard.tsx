@@ -143,13 +143,13 @@ export const RestaurantDashboard: React.FC = () => {
             </p>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           <input
             type="text"
             value={qrInput}
             onChange={(e) => setQrInput(e.target.value)}
             placeholder="Order ID or LGQR-..."
-            className="rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#FC8019] focus:outline-none min-w-[200px]"
+            className="rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#FC8019] focus:outline-none w-full sm:min-w-[200px]"
           />
           <button
             type="submit"

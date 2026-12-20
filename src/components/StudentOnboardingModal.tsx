@@ -19,8 +19,8 @@ export const StudentOnboardingModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4 overflow-y-auto">
-      <div className="animate-modal-in w-full max-w-2xl rounded-3xl bg-[#FFF9F4] border border-orange-200 shadow-2xl p-6 sm:p-8 space-y-6 my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+      <div className="animate-modal-in w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FFF9F4] border border-orange-200 shadow-2xl p-4 sm:p-8 space-y-5 my-auto">
         <div className="flex items-start gap-3.5">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FC8019] text-white shrink-0 shadow-sm">
             <GraduationCap className="h-6 w-6" />

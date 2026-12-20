@@ -112,7 +112,56 @@ export const TimetablePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card View for Selected Day */}
+        <div className="sm:hidden grid grid-cols-2 gap-2">
+          {VTOP_PERIODS.map((p) => {
+            const cell = activeGrid[selectedDay]?.[p.id];
+            if (!cell || cell.isLunch) {
+              return (
+                <div
+                  key={p.id}
+                  className="col-span-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-center text-xs font-semibold text-[#777777]"
+                >
+                  Lunch Break (13:10 – 13:15)
+                </div>
+              );
+            }
+            const hasClass = Boolean(cell.course);
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => {
+                  if (hasClass) {
+                    setVtopCellCourse(selectedDay, p.id, undefined);
+                    setEditingCell(null);
+                    setCourseDraft('');
+                  } else {
+                    const defaultLabel = `${cell.slotCode}-Class`;
+                    setVtopCellCourse(selectedDay, p.id, defaultLabel);
+                    setEditingCell({ day: selectedDay, periodId: p.id, slotCode: cell.slotCode });
+                    setCourseDraft(defaultLabel);
+                  }
+                }}
+                className={`border p-2.5 text-left transition-all cursor-pointer ${
+                  hasClass
+                    ? 'bg-[#FF6B7D] border-[#F25569] text-white'
+                    : 'bg-white border-slate-200 text-[#202124]'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-bold">
+                  <span>{cell.slotCode}</span>
+                  <span className="opacity-85">{p.startTime}–{p.endTime}</span>
+                </div>
+                <p className={`text-xs mt-1 truncate font-semibold ${hasClass ? 'text-white' : 'text-[#198754]'}`}>
+                  {hasClass ? cell.course : 'Free Gap'}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-center text-[11px]">
             <thead>
               <tr className="bg-slate-100 text-[#202124]">
