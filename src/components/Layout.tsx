@@ -117,28 +117,28 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F4] text-[#202124]">
+    <div className="min-h-screen flex flex-col bg-[#FFF9F4] text-[#202124] overflow-x-hidden">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-orange-100 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           {/* Brand */}
           <Link
             to={currentRole === 'student' ? '/student' : currentRole === 'restaurant' ? '/restaurant' : '/admin'}
-            className="flex items-center gap-2 group shrink-0 min-w-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 group shrink-0 min-w-0"
           >
-            <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#FC8019] text-white shadow-sm transition-transform group-hover:scale-105 shrink-0">
+            <div className="flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#FC8019] text-white shadow-sm transition-transform group-hover:scale-105 shrink-0">
               {/* Swiggy-inspired location pin mark */}
               <svg
                 viewBox="0 0 32 32"
-                className="h-5 w-5 sm:h-6 sm:w-6 fill-current"
+                className="h-4 w-4 sm:h-6 sm:w-6 fill-current"
                 aria-hidden="true"
               >
                 <path d="M16 3C10.48 3 6 7.48 6 13c0 7.15 8.56 15.16 9.53 16.05a.7.7 0 0 0 .94 0C17.44 28.16 26 20.15 26 13c0-5.52-4.48-10-10-10zm2.45 14.35c-1.26.74-2.96.65-4.38-.05a.75.75 0 0 1 .67-1.34c.96.48 2.09.56 2.95.05.54-.32.8-.84.66-1.34-.15-.53-.7-.85-1.92-1.16-1.49-.38-2.9-.98-3.32-2.46-.36-1.27.18-2.67 1.38-3.44 1.3-.83 3.04-.74 4.3-.08a.75.75 0 1 1-.7 1.33c-.86-.45-1.96-.5-2.79.02-.59.38-.85 1.02-.7 1.56.17.6.82.93 2.07 1.25 1.48.38 2.8.98 3.21 2.41.36 1.25-.21 2.55-1.43 3.25z" />
               </svg>
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight text-[#202124] whitespace-nowrap">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <span className="font-display text-xs sm:text-lg font-extrabold tracking-tight text-[#202124] whitespace-nowrap">
                   Swiggy <span className="text-[#FC8019]">LectureGap</span>
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-red-700 border border-red-200 whitespace-nowrap">
@@ -146,7 +146,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-600" />
                   </span>
-                  <span className="hidden xs:inline sm:inline">Demo Mode</span>
+                  <span className="hidden sm:inline">Demo Mode</span>
                   <span className="sm:hidden">Demo</span>
                 </span>
               </div>
@@ -193,7 +193,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 type="button"
                 onClick={() => handleRoleSwitch('student')}
                 title="Student View"
-                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'student'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -206,7 +206,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 type="button"
                 onClick={() => handleRoleSwitch('restaurant')}
                 title="Partner View"
-                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'restaurant'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -219,7 +219,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 type="button"
                 onClick={() => handleRoleSwitch('admin')}
                 title="Admin View"
-                className={`flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   currentRole === 'admin'
                     ? 'bg-[#FC8019] text-white shadow-xs'
                     : 'text-[#555555] hover:text-[#202124]'
@@ -233,7 +233,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {currentRole === 'student' && (
               <Link
                 to="/student/checkout"
-                className="relative flex items-center gap-1.5 rounded-xl border border-orange-200 bg-white p-2 sm:px-3 sm:py-2 text-xs font-bold text-[#202124] hover:border-[#FC8019] transition-colors"
+                className="relative flex items-center gap-1 rounded-xl border border-orange-200 bg-white p-1.5 sm:px-3 sm:py-2 text-xs font-bold text-[#202124] hover:border-[#FC8019] transition-colors"
               >
                 <ShoppingBag className="h-4 w-4 text-[#FC8019]" />
                 <span className="hidden sm:inline">Cart</span>

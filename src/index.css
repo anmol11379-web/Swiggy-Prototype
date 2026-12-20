@@ -17,12 +17,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #FFF9F4;
     color: #202124;
+    overflow-x: hidden;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
