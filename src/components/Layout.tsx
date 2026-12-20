@@ -268,7 +268,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 pb-24 sm:px-6 sm:py-6 md:pb-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 sm:px-6 sm:py-6">
         <div key={location.pathname} className="animate-page-in">
           {children}
         </div>
@@ -331,7 +331,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       )}
 
       {/* Footer */}
-      <footer className="border-t border-orange-100 bg-white py-5 mt-12">
+      <footer className="border-t border-orange-100 bg-white pt-5 pb-24 md:pb-5 mt-6 sm:mt-12">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-6 text-xs text-[#777777]">
           <p>
             <strong className="text-[#202124]">Swiggy LectureGap</strong> — Campus Scheduled Pickup
